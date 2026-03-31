@@ -7,9 +7,10 @@
     <%- include ('partials/nav.ejs')%>
 
       <main>
-        <div class="flex-box">
 
-          <div>
+        <div class="wrapper">
+
+          <div id="container-background">
             <h2>Containers</h2>
 
             <div class="logo-rows">
@@ -58,76 +59,78 @@
                 src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Podman-logo-orig.png?_=20240514081222">
 
             </div>
-
-            <h3>What is a Container? </h3>
-
-            <p>
-              a <strong>container</strong> contains an application and
-              everything it needs to run including libraries, dependencies, and configuration files.
-              One of the many benefits of which is that containers run the same
-              way on every system.
-            </p>
-
-            <p>For example, a developer could package a web application into a container image and run it with the
-              following
-              command:</p>
-
-            <code>docker run --name my-nginx -p 80:80 -d nginx</code>
-
-            <p>The container will start with the exact environment
-              the application expects, no matter where it is deployed.
-            </p>
-
-            <p>
-              Containers are smaller in size and use less resources than traditional virtual machines
-              because they share the host operating system instead of running a full operating system
-              of their own.
-            </p>
-
-            <h3>Why are containers popular?</h3>
-
-            <p>
-              Before containers, developers working in teams would often finding their applications working for them,
-              but not on one another computers.
-              This was due to any number of reasons such as missing libraries, different operating systems,
-              or conflicting software versions.
-            </p>
-
-            <p>
-              Containers solve this problem by packaging the application and all the required components and libraries
-              into one package,
-              This makes applications easier to, test, and deploy across different systems. All while reducing overhead
-              and minimizing cost.
-            </p>
-
-            <h3>Kubernetes and Containers</h3>
-
-            <p>
-              While containers make applications portable, running large numbers of containers
-              across many servers quickly becomes difficult to manage and scale properly.
-            </p>
-
-            <p>
-              this is where <strong>Kubernetes</strong> comes into play. Kubernetes is a platform designed to
-              automatically deploy, scale, and manage containers across a cluster of machines.
-              It monitors containers, <strong>restarts them if they fail</strong>, and deals with the underlying
-              architecture to distributes load across the server nodes.
-            </p>
-
-            <h3>Container Orchestration</h3>
-
-            <p>
-              But how does Kubernetes <em>know</em> how to do this?
-              To learn how this works, continue to the
-              <a href="orchestration.html">Orchestration</a> page.
-            </p>
-            <br><br>
+            <figure id="containerfig">
+              <img src="https://www.docker.com/app/uploads/2021/11/container-what-is-container.png.webp"
+                alt="A graphic showing an overview of containers apps sitting on top of docker subsystem, host os, and infrastructure at the bottom"
+                id="docker-figure">
+            </figure>
           </div>
-          <figure id="containerfig">
-            <img src="https://www.docker.com/app/uploads/2021/11/container-what-is-container.png.webp"
-              alt="A graphic showing an overview of containers apps sitting on top of docker subsystem, host os, and infrastructure at the bottom"
-              id="docker-figure">
-          </figure>
+
+          <h3>What is a Container? </h3>
+
+          <p>
+            a <strong>container</strong> contains an application and
+            everything it needs to run including libraries, dependencies, and configuration files.
+            One of the many benefits of which is that containers run the same
+            way on every system.
+          </p>
+
+          <p>For example, a developer could package a web application into a container image and run it with the
+            following
+            command:</p>
+
+          <code>docker run --name my-nginx -p 80:80 -d nginx</code>
+
+          <p>The container will start with the exact environment
+            the application expects, no matter where it is deployed.
+          </p>
+
+          <p>
+            Containers are smaller in size and use less resources than traditional virtual machines
+            because they share the host operating system instead of running a full operating system
+            of their own.
+          </p>
+
+          <h3>Why are containers popular?</h3>
+
+          <p>
+            Before containers, developers working in teams would often finding their applications working for them,
+            but not on one another computers.
+            This was due to any number of reasons such as missing libraries, different operating systems,
+            or conflicting software versions.
+          </p>
+
+          <p>
+            Containers solve this problem by packaging the application and all the required components and libraries
+            into one package,
+            This makes applications easier to, test, and deploy across different systems. All while reducing overhead
+            and minimizing cost.
+          </p>
+
+          <h3>Kubernetes and Containers</h3>
+
+          <p>
+            While containers make applications portable, running large numbers of containers
+            across many servers quickly becomes difficult to manage and scale properly.
+          </p>
+
+          <p>
+            this is where <strong>Kubernetes</strong> comes into play. Kubernetes is a platform designed to
+            automatically deploy, scale, and manage containers across a cluster of machines.
+            It monitors containers, <strong>restarts them if they fail</strong>, and deals with the underlying
+            architecture to distributes load across the server nodes.
+          </p>
+
+          <h3>Container Orchestration</h3>
+
+          <p>
+            But how does Kubernetes <em>know</em> how to do this?
+            To learn how this works, continue to the
+            <a href="orchestration.html">Orchestration</a> page.
+          </p>
+          <br><br>
+        </div>
+
         </div>
 
 

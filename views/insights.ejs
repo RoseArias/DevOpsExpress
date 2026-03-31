@@ -5,27 +5,30 @@
   <body>
     <%- include ('partials/nav.ejs')%>
       <main>
-        <div id="wrapper">
+        <div class="wrapper">
           <h2>Kubernetes Insights</h2>
 
-          <h3>Live view of current popular devops tools on github</h3>
-
-          
+          <h3>Live view of current popular devops tools on github pulled via githubs API</h3>
+          <!--https://stackoverflow.com/a/519157 -->
+          <% if (typeof error !=='undefined' ){ %>
+            <p>
+              <%=error%>
+            </p>
+          <% } %>
+          <% repoData.forEach(repo => { %>
+          <div class="repo-div">
+            <a href="<%= repo.url%>"><img src="<%= repo.avatar%>" width="70px" height="70px"> </a>
+            <h4><%= repo.name %></h4>
+            <p><%= repo.description %></p>
+            <ul>
+              <li><strong>Stars:</strong> <%= repo.stars %></li>
+              <li><strong>Forks:</strong> <%= repo.forks %></li>
+              <li><strong>Open Issues:</strong> <%= repo.issues %></li>
+              <li><strong>Last Updated:</strong> <%= repo.updated %></li>
+            </ul>
+          </div>
+          <% }) %>
         </div>
-        <hr>
-        <h4>Sources:</h4>
-        <p id="small-grey">
-          logo from <a href="https://commons.wikimedia.org/wiki/File:Kubernetes_logo_without_workmark.svg">Google</a>,
-          Public domain, via Wikimedia Commons<br>
-          <a
-            href="https://azure.microsoft.com/en-in/resources/cloud-computing-dictionary/what-is-kubernetes/#watch-how-kubernetes-works">
-            Microsoft</a> article "What is Kubernetes?"<br>
-          Figure from <a
-            href="https://www.lyrid.io/post/embracing-kubernetes-microservices---the-building-blocks-of-powerful-solutions">
-            Lyrid</a> Embracing Kubernetes Microservices<br>
-          Additional definitions from <a href=https://kubernetes.io>kubernetes.io</a>
-        </p>
-      </main>
       </main>
       <%- include('partials/footer.ejs') %>
   </body>

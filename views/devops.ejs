@@ -63,30 +63,70 @@
               (You never truly mitigate that entirely, ask me how I know.)
             </p>
 
-            <h3>Connecting it all together: How Kubernetes Fits into DevOps</h3>
-
+            <h3>CI/CD in practice</h3>
             <p>
-              Containerization platforms like <a href="index.html"><strong>kubernetes</strong></a> or
-              <strong>OCP</strong> play an important role in devops workflows.
-              Because, applications are packaged inside <a href="containers.html"><strong>Containers</strong></a> they
-              can be <a href="devops.html"><strong>deployed automatically</strong></a> and run
-              across different environments such as dev, test, and production.
+              This site is actually deployed using a CI/CD pipeline similar to what was described above.
+              When you push your changes to github, the application is automatically build into a container then
+              redeployed, minimizing downtime.
             </p>
 
             <p>
-              kubernetes works with devops pipelines by managing these containers once they are
-              deployed.
-              It <a href="orchestration.html"><strong>Orchestrates</strong></a> the scaling of applications based on
-              demand, restart failed containers, and distribute workloads
-              across multiple machines in a cluster.
+              Even though this site is small, it runs on very minimal containers,
+              The information below shows the live system resources the server is using right now as an example of how
+              little
+              resources is required.
             </p>
 
-            <p>
-              Together, Containers, Orchestration, and DevOps comes together and helps organizations build modern cloud
-              applications that are scalable, reliable, and easier to maintain.
-            </p>
-            <p>Thanks for reading until the end! I hope you gained some a little insight into what I do for work as an
-              Automation Engineer working at the State.</p>
+            <% if (sysData) { %>
+              <div class="system-info">
+                <h4>live system information</h4>
+                <ul>
+                  <li><strong>Operating System: </strong>
+                    <%= sysData.os %>
+                  </li>
+                  <li><strong>CPU: </strong>
+                    <%= sysData.cpu %>
+                  </li>
+                  <li><strong>Total Ram: </strong>
+                    <%= sysData.ram %> gb
+                  </li>
+                  <li><strong>Uptime: </strong>
+                    <%= sysData.uptime %> hours
+                  </li>
+                </ul>
+              </div>
+              <% } else { %>
+                <p>system information unavailable. </p>
+                <% } %>
+
+                  <h3>Connecting it all together: How Kubernetes Fits into DevOps</h3>
+
+                  <p>
+                    Containerization platforms like <a href="index.html"><strong>kubernetes</strong></a> or
+                    <strong>OCP</strong> play an important role in devops workflows.
+                    Because, applications are packaged inside <a href="containers.html"><strong>Containers</strong></a>
+                    they
+                    can be <a href="devops.html"><strong>deployed automatically</strong></a> and run
+                    across different environments such as dev, test, and production.
+                  </p>
+
+                  <p>
+                    kubernetes works with devops pipelines by managing these containers once they are
+                    deployed.
+                    It <a href="orchestration.html"><strong>Orchestrates</strong></a> the scaling of applications based
+                    on
+                    demand, restart failed containers, and distribute workloads
+                    across multiple machines in a cluster.
+                  </p>
+
+                  <p>
+                    Together, Containers, Orchestration, and DevOps comes together and helps organizations build modern
+                    cloud
+                    applications that are scalable, reliable, and easier to maintain.
+                  </p>
+                  <p>Thanks for reading until the end! I hope you gained some a little insight into what I do for work
+                    as an
+                    Automation Engineer working at the State.</p>
           </div>
 
         </div>

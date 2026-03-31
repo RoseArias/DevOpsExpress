@@ -12,7 +12,7 @@ footer {
 nav {
     background-color: #b0ddff;
     padding: 5px;
-        font-weight: 800;
+    font-weight: 800;
 
 }
 
@@ -26,7 +26,7 @@ nav a {
     color: white;
     /* be defaults links are blue (makes it white)*/
 
-      /* transition effect */
+    /* transition effect */
     transition: 1.4s;
 }
 
@@ -128,45 +128,45 @@ h1 {
     font-variation-settings: "wdth" 100;
 }
 
-a{
+a {
     color: white;
 }
 
-.side-images{
+.side-images {
     width: 550px;
     height: 325px;
 }
 
-#docker-figure{
+
+#docker-figure {
     width: 425px;
     height: 425px;
     background-color: white;
 }
 
-#keyterms{
+#keyterms {
     text-align: left;
 }
 
-.logo-rows{
+.logo-rows {
     display: flex;
     justify-content: space-evenly;
     align-items: center;
 }
 
-#containerfig{
+#containerfig {
     display: flex;
     justify-content: center;
     align-items: center;
 }
-#docker-orch{
+
+.docker-orch {
     width: 600px;
     height: 360px;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-top: 50px;
 }
-code{
+
+code {
     font-family: 'Courier New', Courier, monospace;
     background-color: rgb(20, 19, 19);
     color: #18E699;
@@ -184,8 +184,27 @@ Pre {
     white-space: pre;
 }
 
-.wrapper{
+.wrapper {
     max-width: 900px;
     margin: 0 auto;
     padding: 20px;
+}
+
+.repo-div {
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    margin: 20px;
+    background-color: #2b2b2b;
+}
+
+#container-background {
+    background-color: #2b2b2b;
+    padding: 10px;
+
+}
+
+.system-info {
+    background-color: #2b2b2b;
+    padding: 10px;
 }
