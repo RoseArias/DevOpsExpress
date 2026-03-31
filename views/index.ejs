@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('partials/head.ejs') %>
+
+  <body>
+    <%- include ('partials/nav.ejs')%>
+      <main>
+        <div class="flex-box">
+          <div>
+            <h2>Introduction to Kubernetes</h2>
+
+            <h3>What is Kubernetes?</h3>
+
+            <p>Kubernetes is a free and open-source container orchestration platform
+              that helps deploy, scale, and manage containerized applications.
+              It organizes containers into logical groups to make application makes applications easier to manage and
+              scale.
+            </p>
+
+            <h3>Why Kubernetes is a big deal.</h3>
+            <p>Monolithic applications -
+              that is what you normally think of when we talk about an application -
+              consist of running an entire application as a single unit on one system.
+              As applications become larger they become harder to scale,
+              and if you only needed to scale one part of it like the database,
+              you would have to scale the entire application.
+            </p>
+            <p>This is where a microservice model comes into play.
+              You create microservices for each individual component,
+              breaking the application into smaller, independent services that can be deployed and scaled separately.
+              These services are commonly packaged and run inside of <a href="containers.html">Containers</a>.
+              Going back to the previous example, if you needed to scale the database,
+              you would simply run another instance of the database instead of deploying the entire service again,
+              saving
+              you resources.
+            </p>
+            <p><strong>Kubernetes</strong> manages the deployment, scaling, networking, and the health of containers
+              across
+              a cluster of machines!</p>
+
+            <p>Navigate to the <a href="containers.html">Container</a> page to learn more!</p>
+            <br>
+            <h3>Key Terms</h3>
+            <ul>
+              <li><strong>Container:</strong> A lightweight, portable unit of an application and all of its dependencies
+                so
+                it can run the same across different environments.</li>
+
+              <li><strong>Pod:</strong> The smallest deployable unit in Kubernetes. A Pod contains one or more
+                containers
+                that share resources</li>
+
+              <li><strong>Cluster:</strong> A cluster of machines - nodes - that pool together resources to run
+                containerized applications.</li>
+
+              <li><strong>Node:</strong> An individual physical or Virtual system in a cluster that runs Pods.</li>
+
+              <li><strong>Microservices:</strong> When an application is broken into independent services that can be
+                deployed scaled separately.</li>
+
+              <li><strong>Orchestration:</strong> The process of managing, deploying, scaling, and networking containers
+                automatically based on specified parameters.</li>
+            </ul>
+            <br><br>
+          </div>
+          <figure id="containerfig">
+            <img
+              src="https://cdn.prod.website-files.com/615f5935af74848be6f33e1f/65c2b22fa0013a4fd0883bbf_Microservices%20vs%20Monolithic%20Architecture.png"
+              alt="A graphic comparing monolithic vs microservices model" class="side-images">
+          </figure>
+        </div>
+
+
+        <hr>
+        <h4>Sources:</h4>
+        <p id="small-grey">
+          logo from <a href="https://commons.wikimedia.org/wiki/File:Kubernetes_logo_without_workmark.svg">Google</a>,
+          Public domain, via Wikimedia Commons<br>
+          <a
+            href="https://azure.microsoft.com/en-in/resources/cloud-computing-dictionary/what-is-kubernetes/#watch-how-kubernetes-works">
+            Microsoft</a> article "What is Kubernetes?"<br>
+          Figure from <a
+            href="https://www.lyrid.io/post/embracing-kubernetes-microservices---the-building-blocks-of-powerful-solutions">
+            Lyrid</a> Embracing Kubernetes Microservices<br>
+          Additional definitions from <a href=https://kubernetes.io>kubernetes.io</a>
+        </p>
+      </main>
+      <%- include('partials/footer.ejs') %>
+  </body>
+
+</html>

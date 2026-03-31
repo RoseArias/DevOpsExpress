@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('partials/head.ejs') %>
+
+  <body>
+    <%- include ('partials/nav.ejs')%>
+
+      <main>
+        <div class="wrapper">
+
+          <div>
+            <h2>DevOps</h2>
+            <figure>
+              <img
+                src="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F84rm1cbo8km7mnwt5ai7.png"
+                alt="A graphic showing a CI/CD pipeline using RedHat OC, Ansible, K8, Jenkins, and pushing to the cloud">
+            </figure>
+
+            <h3>What is DevOps? </h3>
+
+            <p>
+              <strong>Development and Operations</strong> (DevOps) is a software development practice that combines
+              <strong>Development</strong> and
+              <strong>Operations</strong>
+              teams to improve how applications are built and deployed. Instead of developers writing
+              code and
+              handing it off to the Systems Admins to to run it, devops encourages of these specialties to work together
+              throughout
+              the lifecycle of an application.
+            </p>
+
+            <p>
+              the goal of devops is to make software development faster, more reliable, and easier to maintain.
+              Teams do this by automating tasks such as <em>testing, building, and deploying applications</em>.
+            </p>
+
+            <h3>Automation and Continuous Delivery</h3>
+
+            <p>
+              The key idea behind devops is Automation. Modern development teams often use automated
+              pipelines using tools like Ansible and or Jenkins that detect code changes then runs it
+              through a predefined pipeline.
+            </p>
+
+            <p>
+              For example, when a developer pushes new code to a repository, a pipeline may automatically:
+            </p>
+
+            <ul>
+              <li>Build the application inside a specified container</li>
+              <li>Run automated test suits</li>
+              <li>Create the Container Image</li>
+              <li>Deploy the Container to Red Hat's OpenShift (a tool built on top of Kubernetes aimed at enterprise)
+              </li>
+            </ul>
+
+            <p>
+              This process is often called <strong>CI/CD</strong>, which stands for <strong>C</strong>ontinuous
+              <strong>I</strong>ntegration and
+              <strong>C</strong>ontinuous <strong>D</strong>eployment.
+              It allows teams to release updates, frequently run test, while reducing the risk of breaking production!
+              (You never truly mitigate that entirely, ask me how I know.)
+            </p>
+
+            <h3>Connecting it all together: How Kubernetes Fits into DevOps</h3>
+
+            <p>
+              Containerization platforms like <a href="index.html"><strong>kubernetes</strong></a> or
+              <strong>OCP</strong> play an important role in devops workflows.
+              Because, applications are packaged inside <a href="containers.html"><strong>Containers</strong></a> they
+              can be <a href="devops.html"><strong>deployed automatically</strong></a> and run
+              across different environments such as dev, test, and production.
+            </p>
+
+            <p>
+              kubernetes works with devops pipelines by managing these containers once they are
+              deployed.
+              It <a href="orchestration.html"><strong>Orchestrates</strong></a> the scaling of applications based on
+              demand, restart failed containers, and distribute workloads
+              across multiple machines in a cluster.
+            </p>
+
+            <p>
+              Together, Containers, Orchestration, and DevOps comes together and helps organizations build modern cloud
+              applications that are scalable, reliable, and easier to maintain.
+            </p>
+            <p>Thanks for reading until the end! I hope you gained some a little insight into what I do for work as an
+              Automation Engineer working at the State.</p>
+          </div>
+
+        </div>
+
+
+        <hr>
+        <h4>Sources:</h4>
+        <p id="small-grey">
+          logo from <a href="https://commons.wikimedia.org/wiki/File:Kubernetes_logo_without_workmark.svg">Google</a>,
+          Public domain, via Wikimedia Commons<br>
+          Terminology and graphic by Ravi Patel's Medium article <a
+            href="https://dev.to/dtemi/behind-the-cloud-red-hats-role-in-modern-devops-and-enterprise-infrastructure-mig">Introduction
+            to Container Orchestration</a><br>
+          Additional information and code snippet from Red Hat's <a
+            href="https://www.redhat.com/en/services/training/do188-red-hat-open-shift-development-introduction-containers-with-podman"><em>DO188
+              - Red Hat OpenShift Development I:
+              Introduction to
+              Containers with Podman</em></a> and <a
+            href="https://www.redhat.com/en/services/training/red-hat-openshift-developer-ii-building-and-deploying-cloud-native-applications"><em>Red
+              Hat OpenShift Developer II: Building and Deploying Cloud-native
+              Applications</em></a> (paid service)(paid service)
+        </p>
+      </main>
+      <%- include('partials/footer.ejs') %>
+  </body>
+
+</html>

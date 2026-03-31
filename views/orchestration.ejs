@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('partials/head.ejs') %>
+
+  <body>
+    <%- include ('partials/nav.ejs')%>
+
+      <main>
+        <div class="flex-box">
+          <div>
+            <h2>Container Orchestration</h2>
+
+            <h3>What is Container Orchestration?</h3>
+
+            <p>Container orchestration is automating the management, deployment, and scaling of containerized
+              applications
+            </p>
+            <p>
+              As mentioned before, as applications grow, they may require many containers running across
+              many different machines. Managing this manually would be quite difficult if not impossible and prone
+              to errors.
+              Container orchestration platforms like <strong>Kubernetes</strong> solve this problem by
+              automating deployment, scaling, networking, load balancing, and recovery of containers.
+            </p>
+
+            <h3>How Kubernetes Orchestrates Containers</h3>
+
+            <p>
+              Kubernetes is <em>idempotent</em> - meaning that it works by constantly monitoring the desired state
+              of its system - not always just Pods - and comparing it to
+              the current state. If it detects it's in an undesired state, it then tries to recover the service or
+              Pod.
+            </p>
+
+            <p>
+              For example, if an application is supposed to have three running containers and one crashes,
+              kubernetes will automatically roll out a new Pod to replace it. This helps keep applications
+              running reliably without requiring manual intervention. Or if you wanted to update your critical
+              applications and not interrupt your users, you can specify that! See below example for how this is
+              actually defined.
+            </p>
+
+            <pre>[student@workstation users-db]$ oc get -o yaml deploy/users-db
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+...output omitted...
+    name: users-db
+  spec:
+    <strong><em>replicas: 5</em></strong>
+    selector:
+      matchLabels:
+        deployment: users-db
+    strategy:
+      <strong><em>type: Recreate</em></strong>
+      recreateParams:
+        post:
+          <strong><em>failurePolicy: Abort</em></strong>
+          <strong><em>execNewPod:</em></strong>
+            <strong><em>containerName: users-db</em></strong>
+            <strong><em>command: ["/post-deploy/import.sh"]</em></strong>
+    template:
+      metadata:
+...output omitted..</pre>
+            <pre>[student@workstation users-db]$ oc get -o yaml deploy/users-db
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  ...output omitted...
+spec:
+  ...output omitted...
+  strategy:
+    <strong><em>rollingUpdate:</em></strong>
+      <strong><em>maxSurge: 25%</em></strong>
+      <strong><em>maxUnavailable: 25%</em></strong>
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+...output omitted...
+                </pre>
+
+
+            <h3>Key responsibilities of Orchestration</h3>
+
+            <ul>
+              <li><strong>Deployment: </strong> Automatically starting containers based on configuration files.
+              </li>
+
+              <li><strong>Scaling: </strong> Increasing or decreasing the number of running containers depending
+                on system and user demand. </li>
+
+              <li><strong>Load balancing: </strong> Distributing traffic and load between containers to avoid
+                overloading. </li>
+
+              <li><strong>Networking </strong> Allows Pods to connect to each other, and the outside world. </li>
+
+
+              <li><strong>Self-healing: </strong> Restarting failed containers or replacing unhealthy ones. </li>
+            </ul>
+
+            <h3>Why Orchestration Matters</h3>
+
+            <p>
+              By now, you must have realized that, without orchestration, managing large applications would
+              require constant
+              manual overhead from System Administrators and Developers; Increasing cost, and wasting time that
+              can be spent on other work.
+            </p>
+
+            <p>
+              Kubernetes automates these tasks, not only making applications scalable, but more reliable and
+              easier to maintain.
+              This is why container orchestration has become the key to cloud computing, and why a <a
+                href=https://kubernetes.io>Google</a> decided to develop kubernetes in the first place!
+
+            </p>
+            <p>To learn more about how developers and System Admins work together
+              to make the coding part of Orchestration and development head over to the <a href="devops.html">DevOps</a>
+              page.
+            </p>
+          </div>
+          <figure>
+            <img src="https://miro.medium.com/v2/resize:fit:786/format:webp/0*WKBnp6ulLPEUkaji.png"
+              alt="Graph showing simply how docker openshift and k8 orchestrate with automation" id="docker-orch">
+          </figure>
+
+        </div>
+
+
+        <hr>
+        <h4>Sources:</h4>
+        <p id="small-grey">
+          logo from <a href="https://commons.wikimedia.org/wiki/File:Kubernetes_logo_without_workmark.svg">Google</a>,
+          Public domain, via Wikimedia Commons<br>
+          Terminology and graphic by Ravi Patel's Medium article <a
+            href="https://medium.com/@ravipatel.it/introduction-to-container-orchestration-e219e36007ab">Introduction
+            to Container Orchestration</a><br>
+          Additional information and code snippet from Red Hat's <a
+            href="https://www.redhat.com/en/services/training/do188-red-hat-open-shift-development-introduction-containers-with-podman"><em>DO188
+              - Red Hat OpenShift Development I:
+              Introduction to
+              Containers with Podman</em></a> and <a
+            href="https://www.redhat.com/en/services/training/red-hat-openshift-developer-ii-building-and-deploying-cloud-native-applications"><em>Red
+              Hat OpenShift Developer II: Building and Deploying Cloud-native
+              Applications</em></a> (paid service)
+        </p>
+      </main>
+      <%- include('partials/footer.ejs') %>
+  </body>
+
+</html>
