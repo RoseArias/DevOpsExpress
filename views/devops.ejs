@@ -71,10 +71,12 @@
             </p>
 
             <p>
-              Even though this site is small, it runs on very minimal containers,
-              The information below shows the live system resources the server is using right now as an example of how
-              little
-              resources is required.
+              Even though this site is small, it runs in very lightweight containers.
+              The information below shows the live system resources currently visible to the server, as an example of
+              the hardware it is running on.
+              However, it may not appear to be a small server because of a concept called overprovisioning, where a
+              container can appear to have access to more resources than are physically available.
+              This is an important part of orchestration and resource scheduling.
             </p>
 
             <% if (sysData) { %>
